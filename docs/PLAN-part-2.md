@@ -4,14 +4,14 @@ Part of the full plan — see [PLAN.md](PLAN.md) for the index and the other par
 
 ## Phase 3 — Backend Integration for Checks
 
-**Goal:** Submit a transaction to MiHashport-Backend and render the real CheckResult it returns.
+**Goal:** Submit a transaction to MiLedgera-Backend and render the real CheckResult it returns.
 
 **Tasks:**
 - [ ] Define the `ApiClient` interface and base `fetch` wrapper in `src/lib/api.ts`
 - [ ] Implement `postCheck(operation)` calling `POST /checks` on the backend
 - [ ] Add request timeout handling via `AbortController`
 - [ ] Add retry-once-on-network-failure logic to the API client
-- [ ] Define response DTO types matching MiHashport-Backend's check response
+- [ ] Define response DTO types matching MiLedgera-Backend's check response
 - [ ] Implement the mapper from response DTO to the `CheckResult` type
 - [ ] Handle and surface 4xx validation errors from the backend
 - [ ] Handle and surface 5xx server errors with a generic retry prompt

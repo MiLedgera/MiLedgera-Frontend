@@ -10,8 +10,8 @@ MiLedgera is split across three repositories:
 | Repo | Role |
 |---|---|
 | **Frontend** (this repo) | The UI where a user or agent submits a pending transaction and reviews PayGuard's verdict |
-| [Backend](https://github.com/MiHashport/MiHashport-Backend) | Evaluates submitted transactions, produces the verdict, risk score, and evidence |
-| [Contract](https://github.com/MiHashport/MiHashport-Contract) | Soroban smart contract(s) PayGuard reads from and, where applicable, settles against on Stellar |
+| [Backend](https://github.com/MiLedgera/MiLedgera-Backend) | Evaluates submitted transactions, produces the verdict, risk score, and evidence |
+| [Contract](https://github.com/MiLedgera/MiLedgera-Contract) | Soroban smart contract(s) PayGuard reads from and, where applicable, settles against on Stellar |
 
 ## What PayGuard is
 
@@ -34,9 +34,9 @@ was fulfilled as checked.
 This repo is the frontend surface for that flow: a form to submit a
 transaction for review, a results view rendering the verdict with its
 decoded action and evidence, and (as the project matures) delivery-proof
-and history views. It talks to [MiHashport-Backend](https://github.com/MiHashport/MiHashport-Backend)
+and history views. It talks to [MiLedgera-Backend](https://github.com/MiLedgera/MiLedgera-Backend)
 over HTTP and references contract addresses deployed from
-[MiHashport-Contract](https://github.com/MiHashport/MiHashport-Contract).
+[MiLedgera-Contract](https://github.com/MiLedgera/MiLedgera-Contract).
 
 See [docs/PLAN.md](docs/PLAN.md) for the full phase-by-phase build-out.
 
@@ -93,9 +93,9 @@ Fill in `.env.local`:
 
 | Variable | Description |
 |---|---|
-| `NEXT_PUBLIC_API_BASE_URL` | Base URL of the MiHashport-Backend API |
+| `NEXT_PUBLIC_API_BASE_URL` | Base URL of the MiLedgera-Backend API (see its [API contract](https://github.com/MiLedgera/MiLedgera-Backend/blob/main/docs/API.md)) |
 | `NEXT_PUBLIC_STELLAR_NETWORK` | `testnet` or `mainnet` |
-| `NEXT_PUBLIC_PAYGUARD_CONTRACT_ID` | Deployed PayGuard contract address from MiHashport-Contract |
+| `NEXT_PUBLIC_PAYGUARD_CONTRACT_ID` | Deployed PayGuard contract address from MiLedgera-Contract |
 
 ### Run (development)
 

@@ -5,8 +5,8 @@ checklist task below is tracked as its own GitHub issue (see
 [CONTRIBUTING.md](../CONTRIBUTING.md)).
 
 Sibling repos referenced below:
-- Contract — https://github.com/MiHashport/MiHashport-Contract
-- Backend — https://github.com/MiHashport/MiHashport-Backend
+- Contract — https://github.com/MiLedgera/MiLedgera-Contract
+- Backend — https://github.com/MiLedgera/MiLedgera-Backend
 
 ## Parts
 
