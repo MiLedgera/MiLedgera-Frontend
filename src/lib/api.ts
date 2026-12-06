@@ -1,5 +1,5 @@
 import { env } from "@/config/env";
-import type { CheckResult, DecodedAction } from "@/types";
+import type { CheckResponseDto, CheckResult, DecodedAction } from "@/types";
 
 /** Error thrown when the backend responds with a non-2xx status. */
 export class ApiError extends Error {
@@ -16,7 +16,7 @@ export interface ApiClient {
   postCheck(action: DecodedAction): Promise<CheckResult>;
 }
 
-export async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`${env.apiBaseUrl}${path}`, {
     ...init,
     headers: { "content-type": "application/json", ...init.headers },
@@ -31,3 +31,13 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
   }
   return body as T;
 }
+
+/** Submits a decoded call to `POST /checks` and returns PayGuard's verdict. */
+export async function postCheck(action: DecodedAction): Promise<CheckResult> {
+  return request<CheckResponseDto>("/checks", {
+    method: "POST",
+    body: JSON.stringify(action),
+  });
+}
+
+export const api: ApiClient = { postCheck };
