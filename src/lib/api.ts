@@ -32,12 +32,24 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return body as T;
 }
 
+export function toCheckResult(dto: CheckResponseDto): CheckResult {
+  return {
+    verdict: dto.verdict,
+    riskScore: dto.riskScore,
+    decodedAction: dto.decodedAction,
+    evidence: dto.evidence,
+    reasons: dto.reasons,
+    deliveryProofId: dto.deliveryProofId,
+  };
+}
+
 /** Submits a decoded call to `POST /checks` and returns PayGuard's verdict. */
 export async function postCheck(action: DecodedAction): Promise<CheckResult> {
-  return request<CheckResponseDto>("/checks", {
+  const dto = await request<CheckResponseDto>("/checks", {
     method: "POST",
     body: JSON.stringify(action),
   });
+  return toCheckResult(dto);
 }
 
 export const api: ApiClient = { postCheck };
