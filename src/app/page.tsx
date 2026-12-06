@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/Button";
+import { ManualCheckForm } from "@/components/features/ManualCheckForm";
 import { VerdictBadge } from "@/components/features/VerdictBadge";
 
 export default function Home() {
@@ -18,7 +18,7 @@ export default function Home() {
           agent signs — returning ALLOW, WARN, or BLOCK with live chain
           evidence, risk scoring, and delivery proof.
         </p>
-        <Button>Check a transaction</Button>
+        <ManualCheckForm />
       </main>
     </div>
   );
