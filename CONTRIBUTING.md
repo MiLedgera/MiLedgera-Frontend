@@ -40,7 +40,7 @@ Thanks for your interest in contributing to PayGuard's frontend.
 
 ## Review
 
-- CI (`npm run build`, and tests once introduced) must pass before a PR is
+- CI (`npm run lint`, `npm run build`, and tests once introduced) must pass before a PR is
   reviewed.
 - Keep PRs scoped to a single issue — smaller PRs get reviewed faster.
 - Maintainers may close PRs that are stale, out of scope, or duplicate
