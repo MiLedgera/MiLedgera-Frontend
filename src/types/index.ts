@@ -24,3 +24,19 @@ export interface CheckResult {
   reasons: string[];
   deliveryProofId?: string;
 }
+
+/**
+ * Response body of MiLedgera-Backend's `POST /checks`.
+ * See https://github.com/MiLedgera/MiLedgera-Backend/blob/main/docs/API.md
+ */
+export interface CheckResponseDto {
+  checkId: string;
+  checkedAt: string;
+  network: "testnet" | "mainnet";
+  verdict: Verdict;
+  riskScore: number;
+  decodedAction: DecodedAction;
+  evidence: ChainEvidence[];
+  reasons: string[];
+  deliveryProofId?: string;
+}
